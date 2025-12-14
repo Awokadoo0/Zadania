@@ -1,5 +1,8 @@
 #pragma once
-#include <vector>
-#include <string>
 
-std::vector<std::string> dane_z_pliku(const std::string& plik);
+#include "punkt.h"
+
+#include <string>
+#include <vector>
+
+std::vector<Punkt> dane_z_pliku(const std::string& plik, int d);
