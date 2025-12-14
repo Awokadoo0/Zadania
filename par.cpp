@@ -1,35 +1,29 @@
-#include <string>
-#include <fstream>
-#include <par.h>
+#include "par.h"
 
-struct parametry{
-    std::string plik_wejsciowy;
-    std::string plik_wyjsciowy;
-};
+Parametry wykonaj_parametry(int argc, char** argv)
+{
+    Parametry p{};
 
-parametry wykonaj_parametry(int argc, char** argv){
-    parametry p;
-
-    for (int i = 1; i<argc;++i)
+    for (int i = 1; i < argc; ++i)
     {
         std::string arg = argv[i];
-        if (arg == "-i" && i+1<argc){
+        if (arg == "-i" && i + 1 < argc)
+        {
             p.plik_wejsciowy = argv[++i];
-
         }
-        else if (arg == "-o" && i +1 <argc){
+        else if (arg == "-o" && i + 1 < argc)
+        {
             p.plik_wyjsciowy = argv[++i];
         }
-        else if (arg == "-k"&& i+1<argc){ // -> od tego dodane
-            p.plik_wejsciowy = argv[i++];
-        }
-        else if (arg == "-d" && i+1 <argc){
-            p.plik_wyjsciowy = argv[i++];  //->koniec dodanego
-        }
+        else if (arg == "-k" && i + 1 < argc)
         {
-            /* code */
+            p.k = std::stoi(argv[++i]);
         }
-        
+        else if (arg == "-d" && i + 1 < argc)
+        {
+            p.d = std::stoi(argv[++i]);
+        }
     }
+
     return p;
 }
